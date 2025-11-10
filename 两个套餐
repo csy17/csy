@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳门一日游套餐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #c00;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 行程规划样式 */
+        .itinerary {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .itinerary h2 {
+            color: #c00;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+        
+        .time-slot {
+            margin-bottom: 30px;
+            border-left: 4px solid #c00;
+            padding-left: 20px;
+        }
+        
+        .time-title {
+            font-size: 1.4rem;
+            color: #c00;
+            margin-bottom: 10px;
+        }
+        
+        .time-content {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .time-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .time-content li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .time-content li:before {
+            content: "•";
+            color: #c00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .tips {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .tips h3 {
+            color: #e6a700;
+            margin-bottom: 10px;
+        }
+        
+        /* 图片样式 */
+        .itinerary-image {
+            width: 100%;
+            max-width: 800px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .image-caption {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+        
+        /* 套餐样式 */
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .package {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .package:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .package-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .package-content {
+            padding: 25px;
+        }
+        
+        .package-title {
+            color: #c00;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .package-description {
+            color: #555;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .package-highlights {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .package-highlights ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .package-highlights li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .package-highlights li:before {
+            content: "✓";
+            color: #c00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #c00;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: #a00;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .packages {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .package {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .itinerary {
+                padding: 20px;
+            }
+            
+            .itinerary-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>智慧+旅游套餐  澳门</h1>
+            <p class="subtitle">精选两种不同风格的澳门一日游行程，满足不同家庭需求，让您的澳门之旅轻松愉快</p >
+        </header>
+        
+        <!-- 行程规划部分 -->
+        <div class="itinerary">
+            <h2>澳门一日游精华行程规划</h2>
+            
+            <!-- 添加行程概览图片 -->
+          
+            <img src="quanjing.jpg" alt="澳门全景"class="itinerary-image">
+                <p class="image-caption">澳门全景 - 融合中西文化的独特城市风貌</p >
+
+            
+            <div class="time-slot">
+                <h3 class="time-title">上午 (09:00 - 12:30) ：澳门半岛 - 世界文化遗产之旅</h3>
+                <div class="time-content">
+                    <ul>
+                        <li>09:00 - 从珠海拱北/青茂/横琴口岸过关</li>
+                        <li>09:30 - 乘"新葡京"免费穿梭巴士至澳门半岛</li>
+                        <li>10:00 - 12:30 - 游览议事亭前地、玫瑰圣母堂、大三巴牌坊、大炮台（可选澳门博物馆）</li>
+                        <li>沿途品尝澳门特色小吃</li>
+                    </ul>
+                </div>
+                
+                <!-- 添加上午行程相关图片 -->
+<style>
+.center-container {
+    text-align: center;
+}
+
+    height: 700px;      /* 固定高度 */
+    width: auto;        /* 宽度自动调整，保持比例 */
+}
+</style>
+
+<div class="center-container">
+                <img src="大三巴.jpg" alt="大三巴牌坊" class="itinerary-image">
+                <p class="image-caption">大三巴牌坊 - 澳门最具代表性的历史遗迹</p >
+            </div>
+            
+            <div class="time-slot">
+                <h3 class="time-title">中午 (12:30 - 13:30) ：午餐时间 - 半岛地道美食</h3>
+                <div class="time-content">
+                    <ul>
+                        <li>建议在半岛用餐，节省时间</li>
+                        <li>推荐：黄枝记（云吞面）、祥记面家（虾子捞面）或玛嘉烈蛋挞（注意周三休息）</li>
+                        <li>吃完直接前往旅游塔</li>
+                    </ul>
+                </div>
+                
+                <!-- 添加美食图片 -->
+                <img src="美食.jpg" alt="澳门美食" class="itinerary-image">
+                <p class="image-caption">澳门特色美食 - 融合中葡风味的独特佳肴</p >
+            </div>
+            
+            <div class="time-slot">
+                <h3 class="time-title">下午 (13:30 - 17:00) ：高空探险与氹仔风情</h3>
+                <div class="time-content">
+                    <ul>
+                        <li><strong>13:30 - 14:45 - 澳门旅游塔</strong>
+                            <ul>
+                                <li>交通：从新葡京/议事亭前地附近，乘坐出租车（约5分钟）或步行至"殷皇子马路"公交站乘坐9A、18、23路巴士即可直达旅游塔，车程约10-15分钟</li>
+                                <li>游玩亮点：观光层：登上58层和61层的室内观景台，360度俯瞰澳门全景</li>
+                                <li>冒险活动（可选）：如果您胆量过人，可以体验著名的"空中漫步"、"笨猪跳（蹦极）"或"高飞跳"，绝对难忘（需提前预约并预留更多时间）</li>
+                                <li>提示：停留时间建议为1-1.5小时</li>
+                            </ul>
+                        </li>
+                        <li><strong>15:00 - 17:00 - 转战氹仔：官也街 & 龙环葡韵</strong>
+                            <ul>
+                                <li>交通：从旅游塔离开后，最佳方式是乘坐出租车（约15分钟）直接前往官也街。也可乘坐26、56路巴士，但时间稍长</li>
+                                <li>官也街：品尝安德鲁蛋挞、莫义记榴莲雪糕、大利来记猪扒包等美食</li>
+                                <li>龙环葡韵：参观漂亮的薄荷绿色葡式建筑群，拍照非常出片</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 添加旅游塔和氹仔图片 -->
+                <img src="旅游塔.jpg" class="itinerary-image">
+                <p class="image-caption">澳门旅游塔 - 俯瞰全城的绝佳观景点</p >
+                
+                           </div>
+            
+            <div class="time-slot">
+                <h3 class="time-title">傍晚 & 夜晚 (17:00 - 20:30) ：路氹城奢华酒店群与夜景</h3>
+                <div class="time-content">
+                    <ul>
+                        <li><strong>17:00 - 19:00 - 酒店群打卡与购物</strong>
+                            <ul>
+                                <li>从官也街步行15分钟即可到达威尼斯人</li>
+                                <li>游览顺序推荐：威尼斯人：看大运河和人造天空；巴黎人：与巴黎铁塔合影；伦敦人：欣赏英伦风格建筑，这里的夜景灯光秀非常华丽；永利皇宫：欣赏免费的音乐喷泉表演</li>
+                            </ul>
+                        </li>
+                        <li><strong>19:00 - 20:00 - 晚餐</strong>
+                            <ul>
+                                <li>在任意一个酒店的美食广场解决，选择多且方便</li>
+                            </ul>
+                        </li>
+                        <li><strong>20:00 - 20:30 - 返程</strong>
+                            <ul>
+                                <li>从威尼斯人、巴黎人或伦敦人等酒店乘坐免费穿梭巴士返回口岸</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 添加夜景图片 -->
+                <img src="葡京.jpg" class="itinerary-image">
+                <p class="image-caption">澳门夜景 - 璀璨灯光下的不夜城</p >
+            </div>
+
+            <div class="tips">
+                <h3>贴心提示</h3>
+                <ul>
+                    <li>时间管理：加入旅游塔后，行程非常紧凑，请务必控制好每个景点的时间。如果希望悠闲一些，可以考虑舍弃大炮台或龙环葡韵其中一个景点</li>
+                    <li>旅游塔预订：如果确定要玩冒险项目，强烈建议提前在网上购票和预约，能节省大量排队时间</li>
+                    <li>交通选择：下午在半岛和氹仔之间的移动，乘坐出租车可以最大程度地节省时间，保证行程顺利进行</li>
+                    <li>量力而行：旅游塔的冒险项目对体能和心理都是挑战，请务必根据自身情况选择</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="packages">
+            <!-- 套餐A -->
+            <div class="package">
+                <img src="夜景.jpg" alt="澳门旅游塔与城市景观" class="package-image">
+                <div class="package-content">
+                    <h2 class="package-title">价值便利导向套餐</h2>
+                    <p class="package-description">专为追求效率、注重预算的家庭设计，一站式全包服务，省心省力，让您轻松享受澳门之旅。</p >
+                    
+                    <div class="package-highlights">
+                        <ul>
+                            <li>豪华家庭房1晚（免费加床，儿童玩具套装）</li>
+                            <li>2大1小自助早餐 + 威尼斯人美食广场¥200餐券</li>
+                            <li>口岸-酒店免费接驳 + 旅游塔/氹仔商圈穿梭巴士</li>
+                            <li>澳门旅游塔观光层门票（2大1小）</li>
+                            <li>周五/六入住专享：延迟退房至15:00</li>
+                        </ul>
+                    </div>
+                    
+                    <a href=" " class="cta-button">立即预订，享立减优惠</a >
+                </div>
+            </div>
+            
+            <!-- 套餐B -->
+            <div class="package">
+                <img src="巴黎人.jpg" alt="澳门夜景与家庭旅行" class="package-image">
+                <div class="package-content">
+                    <h2 class="package-title">体验与儿童优先套餐</h2>
+                    <p class="package-description">为重视教育、品质与创造独特回忆的家庭设计，打造独一无二的家庭回忆和孩子的梦想成真之旅。</p >
+                    
+                    <div class="package-highlights">
+                        <ul>
+                            <li>旅游塔「空中漫步X版」家庭套票与探索任务卡</li>
+                            <li>小小冒险家官方纪念证书</li>
+                            <li>官也街寻宝游戏与特色美食探索</li>
+                            <li>伦敦人"皇家卫兵"合影预留最佳拍照位</li>
+                            <li>专属旅行纪念册制作与寄送服务</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#" class="cta-button">打造独家记忆，立即预约</a >
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 澳门一日游套餐 | 咨询热线: 123-456-7890</p >
+        </div>
+    </div>
+</body>
+</html>
